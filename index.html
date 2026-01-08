@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventex | Curated Gatherings</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Local Styles -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+    <div class="noise-overlay"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar fixed-top bg-white/95 backdrop-blur border-bottom border-light-subtle py-3 transition-transform duration-500"
+        id="main-nav">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a class="navbar-brand font-serif fw-bold fst-italic fs-3 text-ink z-50 position-relative"
+                href="#">Eventex.</a>
+
+            <div class="d-none d-lg-flex gap-4 align-items-center">
+                <a href="#" class="nav-link">Home</a>
+                <a href="#" class="nav-link">Events</a>
+                <a href="#" class="nav-link">Contact</a>
+            </div>
+
+            <div class="d-flex align-items-center gap-3">
+                <div class="d-none d-lg-block">
+                    <button class="btn btn-custom-primary btn-sm">Login</button>
+                </div>
+
+                <button id="menu-toggle"
+                    class="d-lg-none z-50 position-relative border-0 bg-transparent p-2 d-flex flex-column gap-1 justify-content-center align-items-center"
+                    style="width: 40px; height: 40px;">
+                    <span class="menu-bar"></span>
+                    <span class="menu-bar"></span>
+                    <span class="menu-bar"></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div id="fullscreen-menu"
+        class="fixed-top w-100 h-100 bg-canvas z-40 d-flex flex-column justify-content-center align-items-center">
+        <div class="d-flex flex-column gap-4 text-center">
+            <a href="#" class="mobile-nav-link display-1 font-serif text-ink text-decoration-none">Home</a>
+            <a href="#" class="mobile-nav-link display-1 font-serif text-ink text-decoration-none">Events</a>
+            <a href="#" class="mobile-nav-link display-1 font-serif text-ink text-decoration-none">Contact</a>
+        </div>
+
+        <div class="mt-5 w-75">
+            <button class="btn btn-custom-primary w-100 py-3 fs-5">Login</button>
+        </div>
+
+        <div class="position-absolute bottom-0 mb-5 text-muted small tracking-wide">
+            EVENTEX GATHERINGS INC.
+        </div>
+    </div>
+
+    <main style="padding-top: 100px;">
+
+        <section class="pt-5 pb-0 overflow-hidden position-relative text-center">
+            <div class="container pt-5">
+                <div class="row justify-content-center">
+                    <div class="col-lg-10 position-relative z-2">
+
+                        <div
+                            class="d-inline-flex align-items-center gap-2 px-3 py-2 rounded-pill border bg-white shadow-sm mb-4 animate-in">
+                            <span class="rounded-circle bg-success" style="width: 8px; height: 8px;"></span>
+                            <small class="text-uppercase fw-bold text-muted small" style="letter-spacing: 1px;">Discover
+                                Pakistan</small>
+                        </div>
+
+                        <h1 class="display-1 mb-5 font-serif lh-1 text-ink animate-in" style="animation-delay: 0.1s;">
+                            Discover Events <br>
+                            <span class="fst-italic text-forest">Near You</span>
+                        </h1>
+
+                        <div class="row justify-content-center animate-in mb-5" style="animation-delay: 0.2s;">
+                            <div class="col-md-8 col-lg-6">
+                                <div
+                                    class="input-group input-group-lg border rounded-pill overflow-hidden shadow-sm bg-white p-1">
+                                    <span class="input-group-text bg-transparent border-0 ps-4">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                            stroke-linecap="round" stroke-linejoin="round" class="text-muted">
+                                            <circle cx="11" cy="11" r="8"></circle>
+                                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                        </svg>
+                                    </span>
+                                    <input type="text" id="search-input" class="form-control border-0 shadow-none fs-6"
+                                        placeholder="Search events, locations...">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-center animate-in" style="animation-delay: 0.3s;">
+                            <div class="opacity-25" style="height: 60px; width: 1px; background: currentColor;"></div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-4 min-vh-50">
+            <div class="container pb-5">
+
+                <div class="d-flex justify-content-center flex-wrap gap-2 mb-5" id="filter-tags">
+                    <button class="filter-btn active" data-filter="All">All</button>
+                    <button class="filter-btn" data-filter="Music">Music</button>
+                    <button class="filter-btn" data-filter="Art">Art</button>
+                    <button class="filter-btn" data-filter="Culture">Culture</button>
+                    <button class="filter-btn" data-filter="Food">Food</button>
+                </div>
+
+                <div id="events-grid" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4 g-4">
+                </div>
+
+                <div id="no-results" class="d-none text-center py-5">
+                    <div class="d-inline-flex justify-content-center align-items-center bg-light rounded-circle mb-3"
+                        style="width: 60px; height: 60px; font-size: 24px;">?</div>
+                    <h3 class="font-serif text-muted">No gatherings found.</h3>
+                    <p class="text-muted small">Try different search terms.</p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-top py-5">
+        <div class="container">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+                <div class="d-flex align-items-center gap-2 small text-muted">
+                    <span class="rounded-circle bg-success" style="width: 8px; height: 8px;"></span>
+                    <span class="fw-bold tracking-wide">OPERATIONAL</span>
+                </div>
+
+                <div class="d-flex gap-4 small text-muted">
+                    <a href="#" class="text-reset text-decoration-none hover-dark">Terms</a>
+                    <a href="#" class="text-reset text-decoration-none hover-dark">Privacy</a>
+                    <a href="#" class="text-reset text-decoration-none hover-dark">Sitemap</a>
+                </div>
+
+                <div class="small text-muted">© 2024 Eventex Gatherings Inc.</div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="assets/js/app.js"></script>
+</body>
+
+</html>
